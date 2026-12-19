@@ -1932,7 +1932,12 @@ func (r Rule) String() string {
 		fmt.Fprintf(&s, "%s ", ref)
 	}
 
-	fmt.Fprintf(&s, "sid:%d; rev:%d;)", r.SID, r.Revision)
+	fmt.Fprintf(&s, "sid:%d;", r.SID)
+	// rev is optional, and Suricata rejects rules with rev:0.
+	if r.Revision != 0 {
+		fmt.Fprintf(&s, " rev:%d;", r.Revision)
+	}
+	s.WriteString(")")
 	return s.String()
 
 }

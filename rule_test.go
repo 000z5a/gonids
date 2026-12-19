@@ -1015,6 +1015,24 @@ func TestRuleString(t *testing.T) {
 		want  string
 	}{
 		{
+			name: "rule without revision",
+			input: Rule{
+				Action:   "alert",
+				Protocol: "tcp",
+				Source: Network{
+					Nets:  []string{"$HOME_NET"},
+					Ports: []string{"any"},
+				},
+				Destination: Network{
+					Nets:  []string{"$EXTERNAL_NET"},
+					Ports: []string{"any"},
+				},
+				SID:         1337,
+				Description: "no revision",
+			},
+			want: `alert tcp $HOME_NET any -> $EXTERNAL_NET any (msg:"no revision"; sid:1337;)`,
+		},
+		{
 			name: "rule with tcp.hdr and others",
 			input: Rule{
 				Action:   "alert",
